@@ -637,3 +637,155 @@ button{font-family:inherit;cursor:pointer}
   .footer-grid{grid-template-columns:1fr}
   .ft-policies{flex-direction:column;gap:.4rem}
 }
+
+/* ═══════════════════════════════════════════════
+   TEXTILE ANIMATIONS — CSS-only
+   ═══════════════════════════════════════════════ */
+
+/* ── 1. FABRIC WEAVE TEXTURE OVERLAY ── */
+.fabric-weave{
+  position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.025;
+  background:
+    /* warp threads (vertical) */
+    repeating-linear-gradient(90deg,
+      transparent,transparent 2px,
+      var(--primary-md) 2px,var(--primary-md) 3px),
+    /* weft threads (horizontal) */
+    repeating-linear-gradient(0deg,
+      transparent,transparent 2px,
+      var(--accent) 2px,var(--accent) 3px);
+  animation:weaveShift 18s linear infinite;
+}
+@keyframes weaveShift{
+  0%{background-position:0 0,0 0}
+  100%{background-position:6px 6px,6px 6px}
+}
+
+/* ── 2. STITCH-LINE SECTION DIVIDERS ── */
+.stitch-divider{
+  display:flex;align-items:center;justify-content:center;height:32px;
+  margin:0;pointer-events:none;position:relative;z-index:1;overflow:hidden;
+}
+.stitch-divider svg{width:100%;height:100%;display:block}
+.stitch-divider .stitch-path{
+  stroke:var(--primary-md);stroke-width:1.8;fill:none;opacity:.3;
+  stroke-dasharray:6 6;stroke-dashoffset:600;
+}
+.stitch-divider.sewn .stitch-path{
+  animation:sewStitch 1.4s ease-out forwards;
+}
+@keyframes sewStitch{to{stroke-dashoffset:0}}
+
+.stitch-divider .stitch-needle{
+  fill:var(--accent);opacity:0;transition:opacity .2s;
+}
+.stitch-divider.sewn .stitch-needle{
+  animation:needleDash 1.4s ease-out forwards;
+}
+@keyframes needleDash{
+  0%{opacity:0}
+  15%{opacity:1}
+  85%{opacity:1}
+  100%{opacity:0}
+}
+
+/* ── 3. NEEDLE & THREAD BUTTON ANIMATION ── */
+.btn-stitch{
+  position:relative;overflow:visible;
+}
+.btn-stitch::after{
+  content:'';position:absolute;bottom:-4px;left:10%;right:10%;height:2px;
+  background:repeating-linear-gradient(90deg,
+    var(--accent) 0 4px,transparent 4px 8px);
+  border-radius:1px;
+  transform:scaleX(0);transform-origin:left;
+  transition:transform .4s cubic-bezier(.25,.8,.25,1.2);
+}
+.btn-stitch:hover::after{
+  transform:scaleX(1);
+}
+.btn-stitch::before{
+  content:'🧵';position:absolute;top:-14px;left:50%;transform:translateX(-50%) translateY(0);
+  font-size:14px;opacity:0;transition:all .3s ease;
+  pointer-events:none;
+}
+.btn-stitch:hover::before{
+  opacity:1;transform:translateX(-50%) translateY(-4px);
+}
+
+/* ── 4. HEM-EDGE STITCHED BORDER ── */
+.hem-edge{
+  position:relative;
+}
+.hem-edge::after{
+  content:'';position:absolute;inset:6px;
+  border:1.5px dashed var(--primary-md);
+  border-radius:calc(var(--radius-md) - 4px);
+  opacity:.12;pointer-events:none;
+  transition:opacity .3s;
+}
+.hem-edge:hover::after{opacity:.35}
+
+/* double-stitch variant for cards */
+.hem-double{
+  position:relative;
+}
+.hem-double::before,.hem-double::after{
+  content:'';position:absolute;inset:8px;
+  border:1px dashed var(--primary-md);
+  border-radius:calc(var(--radius-md) - 4px);
+  opacity:.06;pointer-events:none;transition:opacity .3s;
+}
+.hem-double::before{inset:12px;opacity:.05}
+.hem-double:hover::before{opacity:.12}
+.hem-double:hover::after{opacity:.2}
+
+/* topstitch — just top and bottom hems */
+.topstitch{
+  border-top:2px dotted rgba(19,108,124,.15);
+  border-bottom:2px dotted rgba(19,108,124,.15);
+  padding-top:2.5rem;padding-bottom:2.5rem;
+}
+
+/* ── 5. UNSPOOLING MEASURING TAPE ── */
+.tape-measure{
+  position:relative;display:inline-block;
+}
+.tape-measure::after{
+  content:'';position:absolute;bottom:-6px;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,
+    var(--accent) 0%,
+    var(--accent) 30%,
+    var(--primary-md) 30%,
+    var(--primary-md) 31%,
+    var(--accent) 31%,
+    var(--accent) 60%,
+    var(--primary-md) 60%,
+    var(--primary-md) 61%,
+    var(--accent) 61%,
+    var(--primary-md) 100%);
+  background-size:100px 2px;
+  border-radius:1px;
+  transform-origin:left;
+  transform:scaleX(0);
+  transition:transform 1s cubic-bezier(.25,.8,.25,1.2);
+}
+.tape-measure.measured::after{
+  transform:scaleX(1);
+}
+
+/* tape marks — tiny hash marks along the measuring line */
+.tape-measure .tick{
+  position:absolute;bottom:-10px;width:1px;height:6px;
+  background:var(--accent);opacity:.4;
+}
+.tape-measure .tick:nth-child(5n){height:10px;opacity:.7}
+.tape-measure .tick:nth-child(10n){height:10px;opacity:1}
+
+/* ── REDUCED MOTION ── */
+@media (prefers-reduced-motion:reduce){
+  .fabric-weave{animation:none}
+  .stitch-divider .stitch-path,.stitch-divider .stitch-needle{animation:none}
+  .stitch-divider .stitch-path{stroke-dashoffset:0}
+  .btn-stitch::after,.tape-measure::after{transition:none}
+}
