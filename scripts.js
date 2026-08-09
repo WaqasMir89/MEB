@@ -69,7 +69,7 @@
       btn.disabled = true;
       setTimeout(function () {
         btn.textContent = 'Message Sent ✓';
-        btn.style.background = '#2a7a4b';
+        btn.style.background = '#059669';
         form.reset();
       }, 1500);
     });
