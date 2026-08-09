@@ -124,13 +124,6 @@
       needle.setAttribute('r', '3');
       needle.setAttribute('class', 'stitch-needle');
 
-      // Animate needle along the path
-      if (!prefersReduced) {
-        needle.style.offsetPath = 'path("M30 16 C150 8 450 8 570 16")';
-        needle.style.offsetDistance = '0%';
-        needle.style.animation = 'none';
-      }
-
       svg.appendChild(path);
       svg.appendChild(needle);
       div.appendChild(svg);
@@ -169,7 +162,7 @@
 
   /* ── 4. Hem-edge on info cards ── */
   if (!prefersReduced) {
-    document.querySelectorAll('.why, .info-card-lt, .mv-card').forEach(function (card) {
+    document.querySelectorAll('.why, .info-card-lt, .mv-card, .cert, .stat-card, .stat-card-lt').forEach(function (card) {
       card.classList.add('hem-edge');
     });
     document.querySelectorAll('.info-card').forEach(function (card) {
